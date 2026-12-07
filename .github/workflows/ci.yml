@@ -1,0 +1,19 @@
+# CI for this repo only checks that the Compose files parse.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  config:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate Compose files
+        run: |
+          cp .env.example project1/.env
+          cp .env.example project2/.env
+          docker compose -f project1/docker-compose.yml --env-file .env.example config >/dev/null
+          docker compose -f project2/docker-compose.yml --env-file .env.example config >/dev/null
